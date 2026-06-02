@@ -1,0 +1,100 @@
+<svg viewBox="0 0 400 680" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050810"/>
+      <stop offset="100%" style="stop-color:#0d1321"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#14b8a6"/>
+      <stop offset="100%" style="stop-color:#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fb923c"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="680" fill="url(#bgGrad)" rx="20"/>
+
+  <!-- Grid dots -->
+  <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.04)"/>
+  </pattern>
+  <rect width="400" height="680" fill="url(#dots)" rx="20"/>
+
+  <!-- Header -->
+  <rect x="20" y="20" width="360" height="50" rx="12" fill="rgba(20,184,166,0.08)" stroke="rgba(20,184,166,0.2)" stroke-width="1"/>
+  <text x="200" y="51" text-anchor="middle" fill="#2dd4bf" font-size="16" font-weight="800" letter-spacing="2">PROCESO DE COMPRAS</text>
+
+  <!-- Timeline Line -->
+  <line x1="50" y1="120" x2="50" y2="610" stroke="rgba(20,184,166,0.2)" stroke-width="3" stroke-dasharray="6 4"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(0, 95)">
+    <circle cx="50" cy="25" r="16" fill="url(#tealGrad)"/>
+    <text x="50" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">1</text>
+    <rect x="85" y="0" width="295" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(20,184,166,0.15)"/>
+    <text x="100" y="22" fill="#2dd4bf" font-size="13" font-weight="700">Identificar necesidad</text>
+    <text x="100" y="38" fill="rgba(241,245,249,0.6)" font-size="11">Definir qué requiere el proyecto</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(0, 170)">
+    <circle cx="50" cy="25" r="16" fill="url(#tealGrad)"/>
+    <text x="50" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">2</text>
+    <rect x="85" y="0" width="295" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(20,184,166,0.15)"/>
+    <text x="100" y="22" fill="#2dd4bf" font-size="13" font-weight="700">Buscar proveedores</text>
+    <text x="100" y="38" fill="rgba(241,245,249,0.6)" font-size="11">Investigar opciones en el mercado</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(0, 245)">
+    <circle cx="50" cy="25" r="16" fill="url(#tealGrad)"/>
+    <text x="50" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">3</text>
+    <rect x="85" y="0" width="295" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(20,184,166,0.15)"/>
+    <text x="100" y="22" fill="#2dd4bf" font-size="13" font-weight="700">Solicitar cotizaciones</text>
+    <text x="100" y="38" fill="rgba(241,245,249,0.6)" font-size="11">Pedir precios y plazos de entrega</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(0, 320)">
+    <circle cx="50" cy="25" r="16" fill="url(#tealGrad)"/>
+    <text x="50" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">4</text>
+    <rect x="85" y="0" width="295" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(20,184,166,0.15)"/>
+    <text x="100" y="22" fill="#2dd4bf" font-size="13" font-weight="700">Evaluar propuestas</text>
+    <text x="100" y="38" fill="rgba(241,245,249,0.6)" font-size="11">Comparar costo, calidad y soporte</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(0, 395)">
+    <circle cx="50" cy="25" r="16" fill="url(#tealGrad)"/>
+    <text x="50" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">5</text>
+    <rect x="85" y="0" width="295" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(20,184,166,0.15)"/>
+    <text x="100" y="22" fill="#2dd4bf" font-size="13" font-weight="700">Seleccionar proveedor</text>
+    <text x="100" y="38" fill="rgba(241,245,249,0.6)" font-size="11">Elegir la mejor oferta comercial</text>
+  </g>
+
+  <!-- Step 6 -->
+  <g transform="translate(0, 470)">
+    <circle cx="50" cy="25" r="16" fill="url(#tealGrad)"/>
+    <text x="50" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">6</text>
+    <rect x="85" y="0" width="295" height="52" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(20,184,166,0.15)"/>
+    <text x="100" y="22" fill="#2dd4bf" font-size="13" font-weight="700">Firmar contrato</text>
+    <text x="100" y="38" fill="rgba(241,245,249,0.6)" font-size="11">Formalizar el acuerdo por escrito</text>
+  </g>
+
+  <!-- Step 7 -->
+  <g transform="translate(0, 545)">
+    <circle cx="50" cy="25" r="18" fill="url(#orangeGrad)"/>
+    <text x="50" y="30" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">7</text>
+    <rect x="85" y="0" width="295" height="52" rx="10" fill="rgba(251,146,60,0.08)" stroke="rgba(251,146,60,0.3)"/>
+    <text x="100" y="22" fill="#fb923c" font-size="13" font-weight="700">Recibir y verificar</text>
+    <text x="100" y="38" fill="rgba(241,245,249,0.6)" font-size="11">Verificar conformidad del entregable</text>
+  </g>
+
+  <!-- Footer Tip -->
+  <rect x="20" y="615" width="360" height="45" rx="8" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.05)"/>
+  <text x="35" y="642" fill="#2dd4bf" font-size="14">💡</text>
+  <text x="58" y="641" fill="rgba(241,245,249,0.7)" font-size="11" font-weight="600">Cada fase requiere supervisión del director de proyecto.</text>
+</svg>

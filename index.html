@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de las Adquisiciones | Gerencia de Proyectos</title>
+  <meta name="description"
+    content="Presentación sobre Gestión de Adquisiciones: procesos de compra, contratos y proveedores en la gerencia de proyectos. Materia Electiva Administración I, Grupo S9B, ETIC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Slide Counter -->
+  <div class="slide-counter" id="slideCounter">
+    <span id="currentSlide">1</span> / <span id="totalSlides">8</span>
+  </div>
+
+  <!-- Navigation Controls -->
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" title="Anterior">&#8592;</button>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)" title="Siguiente">&#8594;</button>
+  </div>
+
+  <!-- Dot Navigation -->
+  <div class="dot-nav" id="dotNav"></div>
+
+  <!-- Fullscreen Button -->
+  <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()" title="Pantalla completa">⛶</button>
+
+  <!-- ===================== DETAIL MODAL ===================== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-inner">
+        <div class="modal-img-wrap">
+          <img src="" alt="" id="modalImg" />
+        </div>
+        <div class="modal-text">
+          <div class="modal-badge" id="modalBadge"></div>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc"></p>
+          <div class="modal-example-box" id="modalExample">
+            <span class="ex-label">📌 Ejemplo</span>
+            <p id="modalExampleText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slides Container -->
+  <div class="slides-wrapper" id="slidesWrapper">
+
+    <!-- ===================== SLIDE 1: PORTADA ===================== -->
+    <div class="slide slide-cover active" id="slide-1">
+      <div class="cover-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="slide-content cover-content">
+        <div class="cover-two-col">
+          <div class="cover-left">
+            <div class="tag-pill animate-in" style="animation-delay:0.2s">GERENCIA DE PROYECTOS</div>
+            <h1 class="cover-title animate-in" style="animation-delay:0.4s">
+              Gestión de las<br /><span class="gradient-text">Adquisiciones</span>
+            </h1>
+            <p class="cover-subtitle animate-in" style="animation-delay:0.6s">
+              Procesos de compra, contratos y proveedores
+            </p>
+            <div class="cover-divider animate-in" style="animation-delay:0.8s"></div>
+
+            <!-- Datos institucionales -->
+            <div class="inst-box animate-in" style="animation-delay:0.9s">
+              <div class="inst-row"><span class="inst-icon">🏫</span>
+                <div><span class="inst-label">Institución</span><span class="inst-val">Escuela Tecnológica Instituto
+                    Técnico Central</span></div>
+              </div>
+              <div class="inst-row"><span class="inst-icon">📚</span>
+                <div><span class="inst-label">Materia</span><span class="inst-val">Electiva Administración I — Gestión
+                    de Proyectos</span></div>
+              </div>
+              <div class="inst-row"><span class="inst-icon">👥</span>
+                <div><span class="inst-label">Grupo</span><span class="inst-val">S9B</span></div>
+              </div>
+              <div class="inst-row"><span class="inst-icon">👩‍🏫</span>
+                <div><span class="inst-label">Profesora</span><span class="inst-val">Leidy Katherine Peñaranda
+                    Hurtado</span></div>
+              </div>
+              <div class="inst-row"><span class="inst-icon">📅</span>
+                <div><span class="inst-label">Fecha</span><span class="inst-val">02 de junio de 2026</span></div>
+              </div>
+            </div>
+
+            <!-- Estudiantes -->
+            <div class="students-section animate-in" style="animation-delay:1.1s">
+              <p class="students-title">👨‍🎓 Estudiantes</p>
+              <div class="students-grid">
+                <div class="student-card">
+                  <div class="st-avatar">JR</div>
+                  <div class="st-info">
+                    <span class="st-name">Jefrey Nicolás Román Palacios</span>
+                    <span class="st-role">Persona 1 · Introducción</span>
+                  </div>
+                </div>
+                <div class="student-card">
+                  <div class="st-avatar" style="background:var(--grad-purple)">JS</div>
+                  <div class="st-info">
+                    <span class="st-name">Joseth Stiven Sánchez Suárez</span>
+                    <span class="st-role">Persona 2 · Proceso de Compras</span>
+                  </div>
+                </div>
+                <div class="student-card">
+                  <div class="st-avatar" style="background:var(--grad-teal)">NI</div>
+                  <div class="st-info">
+                    <span class="st-name">Nicolás Javier Infante Flórez</span>
+                    <span class="st-role">Persona 3 · Contratos</span>
+                  </div>
+                </div>
+                <div class="student-card">
+                  <div class="st-avatar" style="background:var(--grad-orange)">SM</div>
+                  <div class="st-info">
+                    <span class="st-name">Sebastián Martínez Gamboa</span>
+                    <span class="st-role">Persona 4 · Ejemplo Real</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="cover-right animate-in" style="animation-delay:0.5s">
+            <img src="img_cover.png" alt="Gestión de Adquisiciones" class="cover-img" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SLIDE 2: INTRODUCCIÓN Y CONCEPTOS ===================== -->
+    <div class="slide slide-intro" id="slide-2">
+      <div class="slide-bg-accent accent-blue"></div>
+      <div class="slide-content">
+        <div class="section-label">PERSONA 1 · Jefrey Nicolás Román Palacios</div>
+        <h2 class="slide-title">Introducción y <span class="gradient-text">Conceptos</span></h2>
+        <p class="slide-intro-text">
+          La <strong>gestión de las adquisiciones</strong> consiste en planificar, realizar y controlar la compra de
+          productos o servicios necesarios para el proyecto. <br />
+          <em style="color:var(--teal-400);font-size:0.85em;">🖱️ Haz clic en cada concepto para ver más
+            información.</em>
+        </p>
+        <div class="concepts-grid">
+          <div class="concept-card clickable" data-modal="adquisicion">
+            <div class="concept-icon">🛒</div>
+            <h3>Adquisición</h3>
+            <p>La compra o contratación de un bien o servicio externo.</p>
+            <div class="click-hint">Ver más →</div>
+          </div>
+          <div class="concept-card clickable" data-modal="proveedor">
+            <div class="concept-icon">🏭</div>
+            <h3>Proveedor</h3>
+            <p>Persona o empresa que vende o suministra productos o servicios.</p>
+            <div class="click-hint">Ver más →</div>
+          </div>
+          <div class="concept-card clickable" data-modal="contrato">
+            <div class="concept-icon">📄</div>
+            <h3>Contrato</h3>
+            <p>Acuerdo formal con derechos, obligaciones, costos y tiempos.</p>
+            <div class="click-hint">Ver más →</div>
+          </div>
+          <div class="concept-card clickable" data-modal="compra">
+            <div class="concept-icon">💰</div>
+            <h3>Compra</h3>
+            <p>Proceso mediante el cual una organización obtiene los recursos necesarios.</p>
+            <div class="click-hint">Ver más →</div>
+          </div>
+        </div>
+        <div class="slide-img-row">
+          <img src="img_conceptos.png" alt="Conceptos de adquisiciones" class="slide-side-img" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SLIDE 3: IMPORTANCIA ===================== -->
+    <div class="slide slide-importance" id="slide-3">
+      <div class="slide-bg-accent accent-purple"></div>
+      <div class="slide-content two-col-layout">
+        <div class="tcol-left">
+          <div class="section-label">PERSONA 1 · CONTINUACIÓN</div>
+          <h2 class="slide-title">¿Por qué es <span class="gradient-text">importante</span>?</h2>
+          <p class="slide-intro-text">Una buena gestión ayuda al proyecto a tener los materiales y servicios adecuados.
+            <em style="color:var(--purple-400);font-size:0.85em;">🖱️ Haz clic para ampliar.</em>
+          </p>
+          <div class="importance-list">
+            <div class="importance-item clickable" data-modal="imp-calidad">
+              <div class="imp-number">01</div>
+              <div class="imp-content">
+                <h3>Calidad garantizada</h3>
+                <p>Permite obtener recursos de calidad para el proyecto.</p>
+              </div>
+              <div class="imp-icon">⭐</div>
+            </div>
+            <div class="importance-item clickable" data-modal="imp-costos">
+              <div class="imp-number">02</div>
+              <div class="imp-content">
+                <h3>Control de costos</h3>
+                <p>Ayuda a mantener el presupuesto bajo control.</p>
+              </div>
+              <div class="imp-icon">💹</div>
+            </div>
+            <div class="importance-item clickable" data-modal="imp-riesgos">
+              <div class="imp-number">03</div>
+              <div class="imp-content">
+                <h3>Reducción de riesgos</h3>
+                <p>Minimiza imprevistos durante la ejecución.</p>
+              </div>
+              <div class="imp-icon">🛡️</div>
+            </div>
+            <div class="importance-item clickable" data-modal="imp-tiempo">
+              <div class="imp-number">04</div>
+              <div class="imp-content">
+                <h3>Entrega a tiempo</h3>
+                <p>Garantiza el cumplimiento de plazos establecidos.</p>
+              </div>
+              <div class="imp-icon">⏱️</div>
+            </div>
+            <div class="importance-item clickable" data-modal="imp-objetivos">
+              <div class="imp-number">05</div>
+              <div class="imp-content">
+                <h3>Cumplimiento de objetivos</h3>
+                <p>Facilita alcanzar las metas del proyecto.</p>
+              </div>
+              <div class="imp-icon">🎯</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================== SLIDE 4: PROCESO DE COMPRAS ===================== -->
+    <div class="slide slide-process" id="slide-4">
+      <div class="slide-bg-accent accent-teal"></div>
+      <div class="slide-content two-col-layout">
+        <div class="tcol-left">
+          <div class="section-label">PERSONA 2 · Joseth Stiven Sánchez Suárez</div>
+          <h2 class="slide-title">Proceso de <span class="gradient-text">Compras</span></h2>
+          <p style="font-size:0.8rem;color:var(--teal-400);margin-bottom:14px;font-family:var(--font-body);">🖱️ Haz
+            clic en cada paso para ver detalles</p>
+          <div class="process-flow">
+            <div class="process-step clickable" data-modal="paso1">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h3>Identificar la necesidad</h3>
+                <p>Determinar qué producto o servicio requiere el proyecto.</p>
+              </div>
+              <div class="step-more">›</div>
+            </div>
+            <div class="step-arrow">↓</div>
+            <div class="process-step clickable" data-modal="paso2">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h3>Buscar proveedores</h3>
+                <p>Investigar empresas que puedan ofrecer los servicios requeridos.</p>
+              </div>
+              <div class="step-more">›</div>
+            </div>
+            <div class="step-arrow">↓</div>
+            <div class="process-step clickable" data-modal="paso3">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h3>Solicitar cotizaciones</h3>
+                <p>Pedir información sobre precios, tiempos y condiciones.</p>
+              </div>
+              <div class="step-more">›</div>
+            </div>
+            <div class="step-arrow">↓</div>
+            <div class="process-step clickable" data-modal="paso4">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h3>Evaluar propuestas</h3>
+                <p>Comparar calidad, experiencia, precio y soporte.</p>
+              </div>
+              <div class="step-more">›</div>
+            </div>
+            <div class="step-arrow">↓</div>
+            <div class="process-step clickable" data-modal="paso5">
+              <div class="step-number">5</div>
+              <div class="step-content">
+                <h3>Seleccionar proveedor</h3>
+                <p>Elegir la opción que mejor se adapte al proyecto.</p>
+              </div>
+              <div class="step-more">›</div>
+            </div>
+            <div class="step-arrow">↓</div>
+            <div class="process-step clickable" data-modal="paso6">
+              <div class="step-number">6</div>
+              <div class="step-content">
+                <h3>Firmar el contrato</h3>
+                <p>Formalizar el acuerdo entre las partes.</p>
+              </div>
+              <div class="step-more">›</div>
+            </div>
+            <div class="step-arrow">↓</div>
+            <div class="process-step highlight-step clickable" data-modal="paso7">
+              <div class="step-number">7</div>
+              <div class="step-content">
+                <h3>Recibir y verificar</h3>
+                <p>Confirmar que el producto/servicio cumple lo acordado.</p>
+              </div>
+              <div class="step-more">›</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================== SLIDE 5: EJEMPLO PROCESO ===================== -->
+    <div class="slide slide-example1" id="slide-5">
+      <div class="slide-bg-accent accent-orange"></div>
+      <div class="slide-content">
+        <div class="section-label">PERSONA 2 · EJEMPLO</div>
+        <h2 class="slide-title">Ejemplo <span class="gradient-text">Práctico</span></h2>
+        <div class="example-showcase">
+          <div class="example-icon-big">🏫</div>
+          <h3 class="example-scenario">Universidad compra computadores para sala de sistemas</h3>
+          <div class="example-steps-row">
+            <div class="ex-step clickable" data-modal="ej-necesidad">
+              <div class="ex-icon">🔍</div>
+              <span>Identifica la necesidad</span>
+            </div>
+            <div class="ex-arrow">→</div>
+            <div class="ex-step clickable" data-modal="ej-cotizacion">
+              <div class="ex-icon">📋</div>
+              <span>Solicita cotizaciones</span>
+            </div>
+            <div class="ex-arrow">→</div>
+            <div class="ex-step clickable" data-modal="ej-comparar">
+              <div class="ex-icon">⚖️</div>
+              <span>Compara opciones</span>
+            </div>
+            <div class="ex-arrow">→</div>
+            <div class="ex-step clickable" data-modal="ej-selecciona">
+              <div class="ex-icon">✅</div>
+              <span>Selecciona proveedor</span>
+            </div>
+            <div class="ex-arrow">→</div>
+            <div class="ex-step clickable" data-modal="ej-contrato">
+              <div class="ex-icon">📝</div>
+              <span>Firma contrato</span>
+            </div>
+            <div class="ex-arrow">→</div>
+            <div class="ex-step highlight-ex clickable" data-modal="ej-recibe">
+              <div class="ex-icon">💻</div>
+              <span>Recibe equipos</span>
+            </div>
+          </div>
+          <div class="example-callout">
+            <span class="callout-icon">💡</span>
+            <p>No siempre se elige la opción más barata. También se evalúa la <strong>calidad</strong>, la
+              <strong>experiencia</strong> y el <strong>soporte posventa</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SLIDE 6: CONTRATOS Y PROVEEDORES ===================== -->
+    <div class="slide slide-contracts" id="slide-6">
+      <div class="slide-bg-accent accent-blue"></div>
+      <div class="slide-content two-col-layout">
+        <div class="tcol-left" style="flex:1.3">
+          <div class="section-label">PERSONA 3 · Nicolás Javier Infante Flórez</div>
+          <h2 class="slide-title">Contratos y <span class="gradient-text">Proveedores</span></h2>
+          <p style="font-size:0.8rem;color:var(--blue-400);margin-bottom:14px;font-family:var(--font-body);">🖱️ Haz
+            clic en cada tipo de contrato para ampliar</p>
+          <div class="contracts-full">
+            <h3 class="col-title">📋 Tipos de Contratos</h3>
+            <div class="contract-card clickable" data-modal="contrato-fijo">
+              <div class="contract-badge fixed">Precio Fijo</div>
+              <p>Valor acordado desde el inicio. Sin importar el tiempo, el precio no cambia.</p>
+              <div class="contract-example">Ej: Desarrollo de web por $5.000.000</div>
+              <div class="click-hint">Ver más →</div>
+            </div>
+            <div class="contract-card clickable" data-modal="contrato-reimb">
+              <div class="contract-badge reimb">Costo Reembolsable</div>
+              <p>Se pagan los costos reales más una ganancia acordada previamente.</p>
+              <div class="click-hint">Ver más →</div>
+            </div>
+            <div class="contract-card clickable" data-modal="contrato-tiempo">
+              <div class="contract-badge time">Tiempo y Materiales</div>
+              <p>Se paga según horas trabajadas y materiales usados. Común en TI.</p>
+              <div class="click-hint">Ver más →</div>
+            </div>
+            <h3 class="col-title" style="margin-top:16px">🏭 Criterios de Selección de Proveedores</h3>
+            <div class="criteria-list">
+              <div class="criteria-item">
+                <span class="crit-label">💲 Precio competitivo</span>
+                <div class="crit-bar" style="--fill:90%"></div>
+              </div>
+              <div class="criteria-item">
+                <span class="crit-label">⭐ Calidad del producto</span>
+                <div class="crit-bar" style="--fill:95%"></div>
+              </div>
+              <div class="criteria-item">
+                <span class="crit-label">🏆 Experiencia</span>
+                <div class="crit-bar" style="--fill:85%"></div>
+              </div>
+              <div class="criteria-item">
+                <span class="crit-label">🛡️ Garantías</span>
+                <div class="crit-bar" style="--fill:80%"></div>
+              </div>
+              <div class="criteria-item">
+                <span class="crit-label">🤝 Servicio al cliente</span>
+                <div class="crit-bar" style="--fill:82%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================== SLIDE 7: EJEMPLO REAL ===================== -->
+    <div class="slide slide-realex" id="slide-7">
+      <div class="slide-bg-accent accent-purple"></div>
+      <div class="slide-content two-col-layout">
+        <div class="tcol-left">
+          <div class="section-label">PERSONA 4 · Sebastián Martínez Gamboa</div>
+          <h2 class="slide-title">Ejemplo Real y <span class="gradient-text">Actividad</span></h2>
+          <div class="project-card">
+            <div class="project-header">
+              <span class="proj-emoji">🛍️</span>
+              <div>
+                <h3>Tienda Virtual de Ropa y Zapatos</h3>
+                <p>Empresa que quiere vender por internet</p>
+              </div>
+            </div>
+            <div class="needs-grid">
+              <div class="need-tag clickable" data-modal="nec-dominio">🌐 Dominio web</div>
+              <div class="need-tag clickable" data-modal="nec-hosting">☁️ Hosting</div>
+              <div class="need-tag clickable" data-modal="nec-pasarela">💳 Pasarela de pagos</div>
+              <div class="need-tag clickable" data-modal="nec-disenador">🎨 Diseñador gráfico</div>
+              <div class="need-tag clickable" data-modal="nec-dev">💻 Desarrollador web</div>
+            </div>
+          </div>
+          <div class="activity-section">
+            <h3 class="activity-title">🎯 Actividad: Compra 10 computadores</h3>
+            <div class="options-table">
+              <div class="option-row header-row">
+                <span>Proveedor</span><span>💰 Precio</span><span>🛡️ Garantía</span><span>🚚 Entrega</span>
+              </div>
+              <div class="option-row option-a" id="optA" onclick="selectOption('A')">
+                <span class="opt-label">Opción A</span><span>$18 millones</span><span>1 año</span><span>3 días</span>
+              </div>
+              <div class="option-row option-b" id="optB" onclick="selectOption('B')">
+                <span class="opt-label">Opción B</span><span>$20 millones</span><span>3 años</span><span>5 días</span>
+              </div>
+              <div class="option-row option-c" id="optC" onclick="selectOption('C')">
+                <span class="opt-label">Opción C</span><span>$17 millones</span><span>6 meses</span><span>10 días</span>
+              </div>
+            </div>
+            <div class="activity-question" id="activityFeedback">
+              <span>👆 Haz clic en una opción para votar</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================== SLIDE 8: CONCLUSIÓN ===================== -->
+    <div class="slide slide-conclusion" id="slide-8">
+      <div class="cover-bg">
+        <div class="orb orb-1" style="background:radial-gradient(circle, rgba(99,102,241,0.4),transparent 70%)"></div>
+        <div class="orb orb-2" style="background:radial-gradient(circle, rgba(16,185,129,0.3),transparent 70%)"></div>
+        <div class="orb orb-3" style="background:radial-gradient(circle, rgba(245,158,11,0.25),transparent 70%)"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="slide-content conclusion-content">
+        <div class="section-label animate-in" style="animation-delay:0.1s">CONCLUSIÓN FINAL</div>
+        <h2 class="slide-title animate-in" style="animation-delay:0.3s">Resumen <span class="gradient-text">Final</span>
+        </h2>
+        <div class="conclusion-cards">
+          <div class="concl-card animate-in" style="animation-delay:0.4s">
+            <div class="concl-icon">📦</div>
+            <p>La gestión de adquisiciones permite obtener los bienes y servicios necesarios para el proyecto.</p>
+          </div>
+          <div class="concl-card animate-in" style="animation-delay:0.55s">
+            <div class="concl-icon">🔄</div>
+            <p>Incluye búsqueda de proveedores, evaluación, compra y gestión de contratos.</p>
+          </div>
+          <div class="concl-card animate-in" style="animation-delay:0.7s">
+            <div class="concl-icon">📉</div>
+            <p>Ayuda a controlar costos y reducir riesgos en la ejecución del proyecto.</p>
+          </div>
+          <div class="concl-card animate-in" style="animation-delay:0.85s">
+            <div class="concl-icon">🏆</div>
+            <p>Aumenta las probabilidades de éxito al garantizar recursos de calidad.</p>
+          </div>
+        </div>
+        <div class="thanks-banner animate-in" style="animation-delay:1.1s">
+          <span class="thanks-emoji">🙏</span>
+          <h3>¡Muchas gracias por su atención!</h3>
+          <p>Grupo S9B · ETIC · Junio 2026</p>
+          <div class="team-final">
+            <span>Jefrey Román</span><span>·</span>
+            <span>Joseth Sánchez</span><span>·</span>
+            <span>Nicolás Infante</span><span>·</span>
+            <span>Sebastián Martínez</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end slides-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -98,9 +98,6 @@
                 <div><span class="inst-label">Profesora</span><span class="inst-val">Leidy Katherine Peñaranda
                     Hurtado</span></div>
               </div>
-              <div class="inst-row"><span class="inst-icon">📅</span>
-                <div><span class="inst-label">Fecha</span><span class="inst-val">02 de junio de 2026</span></div>
-              </div>
             </div>
 
             <!-- Estudiantes -->
@@ -198,10 +195,11 @@
           <div class="section-label">PERSONA 1 · CONTINUACIÓN</div>
           <h2 class="slide-title">¿Por qué es <span class="gradient-text">importante</span>?</h2>
           <p class="slide-intro-text">Una buena gestión ayuda al proyecto a tener los materiales y servicios adecuados.
-            <em style="color:var(--purple-400);font-size:0.85em;">🖱️ Haz clic para ampliar.</em>
+            <em style="color:var(--purple-400);font-size:0.85em;">🖱️ Pasa el cursor o haz clic para ampliar.</em>
           </p>
           <div class="importance-list">
-            <div class="importance-item clickable" data-modal="imp-calidad">
+            <div class="importance-item clickable active-card" data-modal="imp-calidad"
+              onmouseenter="setImpImg('imp_calidad.png', this)">
               <div class="imp-number">01</div>
               <div class="imp-content">
                 <h3>Calidad garantizada</h3>
@@ -209,7 +207,8 @@
               </div>
               <div class="imp-icon">⭐</div>
             </div>
-            <div class="importance-item clickable" data-modal="imp-costos">
+            <div class="importance-item clickable" data-modal="imp-costos"
+              onmouseenter="setImpImg('imp_costos.png', this)">
               <div class="imp-number">02</div>
               <div class="imp-content">
                 <h3>Control de costos</h3>
@@ -217,7 +216,8 @@
               </div>
               <div class="imp-icon">💹</div>
             </div>
-            <div class="importance-item clickable" data-modal="imp-riesgos">
+            <div class="importance-item clickable" data-modal="imp-riesgos"
+              onmouseenter="setImpImg('imp_riesgos.png', this)">
               <div class="imp-number">03</div>
               <div class="imp-content">
                 <h3>Reducción de riesgos</h3>
@@ -225,7 +225,8 @@
               </div>
               <div class="imp-icon">🛡️</div>
             </div>
-            <div class="importance-item clickable" data-modal="imp-tiempo">
+            <div class="importance-item clickable" data-modal="imp-tiempo"
+              onmouseenter="setImpImg('imp_tiempo.png', this)">
               <div class="imp-number">04</div>
               <div class="imp-content">
                 <h3>Entrega a tiempo</h3>
@@ -233,7 +234,8 @@
               </div>
               <div class="imp-icon">⏱️</div>
             </div>
-            <div class="importance-item clickable" data-modal="imp-objetivos">
+            <div class="importance-item clickable" data-modal="imp-objetivos"
+              onmouseenter="setImpImg('imp_objetivos.png', this)">
               <div class="imp-number">05</div>
               <div class="imp-content">
                 <h3>Cumplimiento de objetivos</h3>
@@ -243,6 +245,8 @@
             </div>
           </div>
         </div>
+
+
 
       </div>
     </div>
@@ -481,11 +485,15 @@
 
     <!-- ===================== SLIDE 8: ACTIVIDAD JUEGO (AHORCADO) ===================== -->
     <div class="slide slide-game" id="slide-8">
-      <div class="slide-bg-accent" style="background: radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.12), transparent 50%), radial-gradient(circle at 20% 80%, rgba(244, 63, 94, 0.08), transparent 50%); width: 100%; height: 100%; position: absolute; inset: 0; z-index: 0;"></div>
+      <div class="slide-bg-accent"
+        style="background: radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.12), transparent 50%), radial-gradient(circle at 20% 80%, rgba(244, 63, 94, 0.08), transparent 50%); width: 100%; height: 100%; position: absolute; inset: 0; z-index: 0;">
+      </div>
       <div class="slide-content game-slide-content">
         <div class="section-label">ACTIVIDAD EN CLASE · PONTE A PRUEBA</div>
-        <h2 class="slide-title" style="margin-bottom: 5px;">El Ahorcado de las <span class="gradient-text" style="background: var(--grad-orange); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Adquisiciones</span></h2>
-        
+        <h2 class="slide-title" style="margin-bottom: 5px;">El Ahorcado de las <span class="gradient-text"
+            style="background: var(--grad-orange); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Adquisiciones</span>
+        </h2>
+
         <div class="game-container">
           <!-- Left side: Hint, Word, Keyboard -->
           <div class="game-left">
@@ -499,21 +507,23 @@
                 <span id="gameStreak" class="score-val">0</span>
               </div>
             </div>
-            
+
             <div class="game-word-display" id="gameWordDisplay">
               <!-- Underscores generated dynamically -->
             </div>
-            
+
             <div class="game-keyboard" id="gameKeyboard">
               <!-- Keys generated dynamically -->
             </div>
 
             <div class="game-controls">
-              <button class="game-ctrl-btn reset-btn" onclick="initHangmanGame()" title="Reiniciar juego completo">🔄 Reiniciar</button>
-              <button class="game-ctrl-btn skip-btn" onclick="skipWord()" title="Siguiente palabra">⏭️ Siguiente</button>
+              <button class="game-ctrl-btn reset-btn" onclick="initHangmanGame()" title="Reiniciar juego completo">🔄
+                Reiniciar</button>
+              <button class="game-ctrl-btn skip-btn" onclick="skipWord()" title="Siguiente palabra">⏭️
+                Siguiente</button>
             </div>
           </div>
-          
+
           <!-- Right side: Hangman drawing & risk state -->
           <div class="game-right">
             <div class="risk-gauge-card">
@@ -523,8 +533,10 @@
                 <div class="risk-bar" id="projectRiskBar" style="width: 0%;"></div>
               </div>
             </div>
-            
+
             <div class="hangman-visual">
+              <div class="hangman-grid-bg"></div>
+              <div class="hangman-radar-circle"></div>
               <svg height="240" width="220" class="hangman-svg">
                 <!-- Base -->
                 <line x1="20" y1="230" x2="160" y2="230" class="hangman-part hangman-base" />
@@ -547,7 +559,7 @@
                 <!-- Right Leg -->
                 <line x1="140" y1="150" x2="165" y2="200" class="hangman-part hangman-r-leg" />
               </svg>
-              
+
               <!-- Overlay for Game Results -->
               <div class="game-overlay" id="gameOverlay">
                 <div class="overlay-content">

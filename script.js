@@ -44,35 +44,35 @@ const modalData = {
     title: 'Calidad Garantizada',
     desc: 'Al gestionar correctamente las adquisiciones se definen estándares y requerimientos técnicos estrictos antes de comprar. Esto asegura que el entregable final cumpla con los estándares deseados.',
     example: 'Exigir certificados ISO a los proveedores de tuberías para garantizar la durabilidad de una red hidráulica.',
-    img: 'img_conceptos.png'
+    img: 'imp_calidad.png'
   },
   'imp-costos': {
     badge: 'Beneficio',
     title: 'Control de Costos',
     desc: 'Permite realizar cotizaciones competitivas, comparar precios en el mercado y negociar acuerdos económicos óptimos para evitar sobrecostos o cobros inesperados.',
     example: 'Comparar tres propuestas de hosting y seleccionar un plan corporativo que reduce el presupuesto anual de TI en un 15%.',
-    img: 'img_conceptos.png'
+    img: 'imp_costos.png'
   },
   'imp-riesgos': {
     badge: 'Beneficio',
     title: 'Reducción de Riesgos',
     desc: 'El contrato actúa como escudo legal. Transfiere riesgos operativos del proyecto hacia el proveedor, protegiendo al cliente ante retrasos, fallas técnicas o incumplimientos.',
     example: 'Incluir una cláusula que obliga al proveedor a pagar una multa diaria si la entrega de la maquinaria se retrasa.',
-    img: 'img_conceptos.png'
+    img: 'imp_riesgos.png'
   },
   'imp-tiempo': {
     badge: 'Beneficio',
     title: 'Entrega a Tiempo',
     desc: 'Asegura que los materiales o servicios ingresen al proyecto justo cuando se necesitan según el cronograma, evitando paradas de mano de obra.',
     example: 'Programar la entrega de ladrillos exactamente el día que se finaliza la cimentación de la casa.',
-    img: 'img_conceptos.png'
+    img: 'imp_tiempo.png'
   },
   'imp-objetivos': {
     badge: 'Beneficio',
     title: 'Cumplimiento de Objetivos',
     desc: 'Alinea los entregables de los subcontratistas externos directamente con la visión y metas estratégicas del proyecto del cliente.',
     example: 'Contratar a un experto en ciberseguridad para garantizar que el nuevo sistema bancario sea 100% seguro.',
-    img: 'img_conceptos.png'
+    img: 'imp_objetivos.png'
   },
 
   // Pasos Proceso de Compras
@@ -380,10 +380,10 @@ function updateUI() {
 function toggleFullscreen() {
   const btn = document.getElementById('fullscreenBtn');
   if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen().catch(() => {});
+    document.documentElement.requestFullscreen().catch(() => { });
     btn.textContent = '⊠';
   } else {
-    document.exitFullscreen().catch(() => {});
+    document.exitFullscreen().catch(() => { });
     btn.textContent = '⛶';
   }
 }
@@ -413,10 +413,10 @@ function openModal(key) {
   document.getElementById('modalTitle').textContent = data.title;
   document.getElementById('modalDesc').innerHTML = data.desc;
   document.getElementById('modalExampleText').textContent = data.example;
-  
+
   const imgEl = document.getElementById('modalImg');
   let imgSrc = data.img || 'img_conceptos.png';
-  if (imgSrc.endsWith('.png') && imgSrc !== 'img_cover.png' && imgSrc !== 'img_conceptos.png') {
+  if (imgSrc.endsWith('.png') && imgSrc.startsWith('img_') && imgSrc !== 'img_cover.png' && imgSrc !== 'img_conceptos.png') {
     imgSrc = imgSrc.replace('.png', '.svg');
   }
   imgEl.src = imgSrc;
@@ -471,6 +471,28 @@ function triggerBarAnimations() {
     const clone = bar.cloneNode(true);
     bar.parentNode.replaceChild(clone, bar);
   });
+}
+
+// ─── Importance Image Switcher ─────────────────
+function setImpImg(src, element) {
+  const img = document.getElementById('impActiveImg');
+  if (!img) return;
+
+  if (element) {
+    document.querySelectorAll('.importance-item').forEach(item => {
+      item.classList.remove('active-card');
+    });
+    element.classList.add('active-card');
+  }
+
+  if (img.src.endsWith(src)) return;
+  img.style.opacity = '0';
+  img.style.transform = 'scale(0.92) translateY(8px)';
+  setTimeout(() => {
+    img.src = src;
+    img.style.opacity = '1';
+    img.style.transform = 'scale(1) translateY(0)';
+  }, 220);
 }
 
 // ─── HANGMAN GAME FOR SLIDE 8 ───────────────────
@@ -555,7 +577,7 @@ function initHangmanGame() {
 
 function loadWord() {
   if (hangmanWords.length === 0) return;
-  
+
   const currentWord = hangmanWords[currentWordIndex];
   guessedLetters = new Set();
   mistakes = 0;
@@ -576,7 +598,7 @@ function loadWord() {
       } else {
         span.className = 'word-letter';
         span.dataset.char = char;
-        span.textContent = '_';
+        span.textContent = ''; // Styled empty boxes that will display letter on correct guess
       }
       displayEl.appendChild(span);
     }
@@ -614,16 +636,16 @@ function guessLetter(letter) {
   if (!gameActive || guessedLetters.has(letter)) return;
 
   guessedLetters.add(letter);
-  
+
   // Disable button and add styles
   const btn = document.querySelector(`.key-btn[data-key="${letter}"]`);
   if (btn) btn.disabled = true;
 
   const currentWord = hangmanWords[currentWordIndex];
-  
+
   if (currentWord.word.includes(letter)) {
     if (btn) btn.classList.add('key-correct');
-    
+
     // Fill in letters
     let allGuessed = true;
     document.querySelectorAll('.word-letter').forEach(span => {
@@ -631,7 +653,7 @@ function guessLetter(letter) {
         span.textContent = letter;
         span.classList.add('correct-letter');
       }
-      if (span.textContent === '_') {
+      if (!span.classList.contains('correct-letter')) {
         allGuessed = false;
       }
     });
@@ -641,9 +663,9 @@ function guessLetter(letter) {
     }
   } else {
     if (btn) btn.classList.add('key-incorrect');
-    
+
     mistakes++;
-    
+
     // Shake the visual
     const visual = document.querySelector('.hangman-visual');
     if (visual) {
@@ -671,11 +693,11 @@ function guessLetter(letter) {
 function updateRiskBar() {
   const riskBar = document.getElementById('projectRiskBar');
   const statusText = document.getElementById('projectStatusText');
-  
+
   if (riskBar) {
     const percent = Math.min((mistakes / 6) * 100, 100);
     riskBar.style.width = `${percent}%`;
-    
+
     // Change bar colors
     if (mistakes === 0) {
       riskBar.style.backgroundColor = 'var(--green-400)';
@@ -714,12 +736,12 @@ function handleVictory() {
   const title = document.getElementById('overlayTitle');
   const desc = document.getElementById('overlayDesc');
   const btn = document.getElementById('overlayBtn');
-  
+
   if (icon) icon.textContent = '🏆';
   if (title) title.textContent = '¡Proyecto Exitoso!';
   if (desc) desc.innerHTML = `Has mitigado los riesgos y completado la adquisición de:<br><strong class="gradient-text" style="font-size: 1.25rem; background: var(--grad-teal); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${hangmanWords[currentWordIndex].word}</strong>`;
   if (btn) btn.textContent = 'Siguiente Palabra';
-  
+
   const overlay = document.getElementById('gameOverlay');
   if (overlay) overlay.classList.add('active');
 }
@@ -732,10 +754,11 @@ function handleGameOver() {
 
   // Reveal correct word in red
   document.querySelectorAll('.word-letter').forEach(span => {
-    if (span.textContent === '_') {
+    if (!span.classList.contains('correct-letter')) {
       span.textContent = span.dataset.char;
       span.style.color = '#f43f5e';
       span.style.borderBottomColor = '#f43f5e';
+      span.classList.add('correct-letter'); // Add correct-letter style but colored red
     }
   });
 
@@ -744,12 +767,12 @@ function handleGameOver() {
   const title = document.getElementById('overlayTitle');
   const desc = document.getElementById('overlayDesc');
   const btn = document.getElementById('overlayBtn');
-  
+
   if (icon) icon.textContent = '💀';
   if (title) title.textContent = '¡Proyecto Fracasado!';
   if (desc) desc.innerHTML = `Los riesgos se salieron de control. La palabra era:<br><strong style="font-size: 1.25rem; color: var(--orange-400);">${hangmanWords[currentWordIndex].word}</strong>`;
   if (btn) btn.textContent = 'Intentar de Nuevo';
-  
+
   const overlay = document.getElementById('gameOverlay');
   if (overlay) overlay.classList.add('active');
 }

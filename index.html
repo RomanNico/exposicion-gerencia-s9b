@@ -22,7 +22,7 @@
 
   <!-- Slide Counter -->
   <div class="slide-counter" id="slideCounter">
-    <span id="currentSlide">1</span> / <span id="totalSlides">8</span>
+    <span id="currentSlide">1</span> / <span id="totalSlides">9</span>
   </div>
 
   <!-- Navigation Controls -->
@@ -479,8 +479,92 @@
       </div>
     </div>
 
-    <!-- ===================== SLIDE 8: CONCLUSIÓN ===================== -->
-    <div class="slide slide-conclusion" id="slide-8">
+    <!-- ===================== SLIDE 8: ACTIVIDAD JUEGO (AHORCADO) ===================== -->
+    <div class="slide slide-game" id="slide-8">
+      <div class="slide-bg-accent" style="background: radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.12), transparent 50%), radial-gradient(circle at 20% 80%, rgba(244, 63, 94, 0.08), transparent 50%); width: 100%; height: 100%; position: absolute; inset: 0; z-index: 0;"></div>
+      <div class="slide-content game-slide-content">
+        <div class="section-label">ACTIVIDAD EN CLASE · PONTE A PRUEBA</div>
+        <h2 class="slide-title" style="margin-bottom: 5px;">El Ahorcado de las <span class="gradient-text" style="background: var(--grad-orange); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Adquisiciones</span></h2>
+        
+        <div class="game-container">
+          <!-- Left side: Hint, Word, Keyboard -->
+          <div class="game-left">
+            <div class="game-header-row">
+              <div class="game-hint-box">
+                <span class="hint-tag">💡 Pista / Pregunta</span>
+                <p id="gameHintText">Cargando pregunta...</p>
+              </div>
+              <div class="game-score-box">
+                <span class="score-label">Racha 🔥</span>
+                <span id="gameStreak" class="score-val">0</span>
+              </div>
+            </div>
+            
+            <div class="game-word-display" id="gameWordDisplay">
+              <!-- Underscores generated dynamically -->
+            </div>
+            
+            <div class="game-keyboard" id="gameKeyboard">
+              <!-- Keys generated dynamically -->
+            </div>
+
+            <div class="game-controls">
+              <button class="game-ctrl-btn reset-btn" onclick="initHangmanGame()" title="Reiniciar juego completo">🔄 Reiniciar</button>
+              <button class="game-ctrl-btn skip-btn" onclick="skipWord()" title="Siguiente palabra">⏭️ Siguiente</button>
+            </div>
+          </div>
+          
+          <!-- Right side: Hangman drawing & risk state -->
+          <div class="game-right">
+            <div class="risk-gauge-card">
+              <span class="risk-label">ESTADO DEL PROYECTO</span>
+              <div class="risk-status-text" id="projectStatusText">Proyecto en Curso (Riesgo Controlado) ✅</div>
+              <div class="risk-bar-container">
+                <div class="risk-bar" id="projectRiskBar" style="width: 0%;"></div>
+              </div>
+            </div>
+            
+            <div class="hangman-visual">
+              <svg height="240" width="220" class="hangman-svg">
+                <!-- Base -->
+                <line x1="20" y1="230" x2="160" y2="230" class="hangman-part hangman-base" />
+                <!-- Pole -->
+                <line x1="50" y1="230" x2="50" y2="20" class="hangman-part hangman-pole" />
+                <!-- Beam -->
+                <line x1="50" y1="20" x2="140" y2="20" class="hangman-part hangman-beam" />
+                <!-- Rope -->
+                <line x1="140" y1="20" x2="140" y2="50" class="hangman-part hangman-rope" />
+                <!-- Head -->
+                <circle cx="140" cy="70" r="20" class="hangman-part hangman-head" />
+                <!-- Body -->
+                <line x1="140" y1="90" x2="140" y2="150" class="hangman-part hangman-body" />
+                <!-- Left Arm -->
+                <line x1="140" y1="110" x2="110" y2="130" class="hangman-part hangman-l-arm" />
+                <!-- Right Arm -->
+                <line x1="140" y1="110" x2="170" y2="130" class="hangman-part hangman-r-arm" />
+                <!-- Left Leg -->
+                <line x1="140" y1="150" x2="115" y2="200" class="hangman-part hangman-l-leg" />
+                <!-- Right Leg -->
+                <line x1="140" y1="150" x2="165" y2="200" class="hangman-part hangman-r-leg" />
+              </svg>
+              
+              <!-- Overlay for Game Results -->
+              <div class="game-overlay" id="gameOverlay">
+                <div class="overlay-content">
+                  <div class="overlay-icon" id="overlayIcon">🏆</div>
+                  <h3 class="overlay-title" id="overlayTitle">¡Excelente Trabajo!</h3>
+                  <p class="overlay-desc" id="overlayDesc">Has descifrado la palabra.</p>
+                  <button class="overlay-btn" id="overlayBtn" onclick="nextWord()">Siguiente Palabra</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SLIDE 9: CONCLUSIÓN ===================== -->
+    <div class="slide slide-conclusion" id="slide-9">
       <div class="cover-bg">
         <div class="orb orb-1" style="background:radial-gradient(circle, rgba(99,102,241,0.4),transparent 70%)"></div>
         <div class="orb orb-2" style="background:radial-gradient(circle, rgba(16,185,129,0.3),transparent 70%)"></div>
@@ -525,6 +609,7 @@
 
   </div><!-- end slides-wrapper -->
 
+  <script src="qrcode.min.js"></script>
   <script src="script.js"></script>
 </body>
 

@@ -2,7 +2,7 @@
    SCRIPT.JS — Gestión de Adquisiciones Presentation
    ================================================ */
 
-const TOTAL_SLIDES = 8;
+const TOTAL_SLIDES = 9;
 let currentIndex = 1;
 let isAnimating = false;
 
@@ -237,8 +237,23 @@ document.addEventListener('DOMContentLoaded', () => {
   updateUI();
   setupClickableElements();
 
+  // Initialize Ahorcado Game
+  const gameWordDisplay = document.getElementById("gameWordDisplay");
+  if (gameWordDisplay) {
+    initHangmanGame();
+  }
+
   // Keyboard navigation
   document.addEventListener('keydown', (e) => {
+    // If we are on the game slide (slide 8), handle letter typing
+    if (currentIndex === 8 && gameActive) {
+      const key = e.key.toUpperCase();
+      if (key.length === 1 && ((key >= 'A' && key <= 'Z') || key === 'Ñ')) {
+        guessLetter(key);
+        return; // Prevent default keys (like searching or scrolling)
+      }
+    }
+
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
       e.preventDefault();
       changeSlide(1);
@@ -295,6 +310,7 @@ function getSlideTitle(i) {
     'Ejemplo Práctico',
     'Contratos y Proveedores',
     'Ejemplo Real y Actividad',
+    'Actividad: Ahorcado',
     'Conclusión'
   ];
   return titles[i - 1] || `Slide ${i}`;
@@ -455,4 +471,303 @@ function triggerBarAnimations() {
     const clone = bar.cloneNode(true);
     bar.parentNode.replaceChild(clone, bar);
   });
+}
+
+// ─── HANGMAN GAME FOR SLIDE 8 ───────────────────
+const HANGMAN_WORDS = [
+  {
+    word: 'CONTRATO',
+    hint: 'Acuerdo formal legal y vinculante entre el comprador y el proveedor que define derechos, obligaciones y precios.'
+  },
+  {
+    word: 'MATERIALES',
+    hint: 'Insumos físicos y recursos tangibles necesarios para llevar a cabo la construcción o ejecución de las actividades.'
+  },
+  {
+    word: 'COMPRAS',
+    hint: 'El proceso o transacción mediante la cual una organización obtiene bienes o servicios de proveedores externos.'
+  },
+  {
+    word: 'NECESIDAD',
+    hint: 'La fase inicial del proceso: analizar internamente qué recursos le faltan al proyecto y que no se pueden producir.'
+  },
+  {
+    word: 'COTIZACIONES',
+    hint: 'Solicitudes de ofertas comerciales y técnicas enviadas a proveedores potenciales para comparar alternativas.'
+  },
+  {
+    word: 'PRECIO',
+    hint: 'El valor monetario acordado para el intercambio de los bienes o el pago por la prestación de un servicio.'
+  },
+  {
+    word: 'GARANTIA',
+    hint: 'Compromiso del proveedor de responder ante fallas, fallos de fábrica o incumplimiento por un tiempo determinado.'
+  },
+  {
+    word: 'BIENES Y SERVICIOS',
+    hint: 'Los dos tipos principales de requerimientos que la gerencia adquiere mediante el proceso de contratación externa.'
+  },
+  {
+    word: 'ORGANIZACION',
+    hint: 'La entidad comercial o empresa que estructura sus departamentos para coordinar la gestión de compras.'
+  },
+  {
+    word: 'MENOS RETRASOS',
+    hint: 'El principal beneficio de planificar compras: evitar que la falta de insumos interrumpa la ejecución del cronograma.'
+  }
+];
+
+let hangmanWords = [];
+let currentWordIndex = 0;
+let guessedLetters = new Set();
+let mistakes = 0;
+let streak = 0;
+let gameActive = false;
+
+const HANGMAN_PARTS_MAP = [
+  ['.hangman-base', '.hangman-pole', '.hangman-beam', '.hangman-rope'], // 1
+  ['.hangman-head'], // 2
+  ['.hangman-body'], // 3
+  ['.hangman-l-arm', '.hangman-r-arm'], // 4
+  ['.hangman-l-leg'], // 5
+  ['.hangman-r-leg'] // 6
+];
+
+const RISK_STATUS_TEXTS = [
+  'Proyecto en Curso (Riesgo Controlado) ✅',
+  '⚠️ Alerta de Cronograma (Riesgo Bajo)',
+  '⚠️ Desviación de Presupuesto (Riesgo Medio)',
+  '⚠️ Falla de Calidad (Riesgo Alto)',
+  '⚠️ Conflicto con Contratista (Riesgo Crítico)',
+  '⚠️ Problemas Legales y Multas (Peligro Inminente)',
+  '🚨 PROYECTO FRACASADO (Bancarrota / Cancelado) 💀'
+];
+
+function initHangmanGame() {
+  // Shuffle words copy
+  hangmanWords = [...HANGMAN_WORDS].sort(() => Math.random() - 0.5);
+  currentWordIndex = 0;
+  streak = 0;
+  const streakEl = document.getElementById('gameStreak');
+  if (streakEl) streakEl.textContent = streak;
+  loadWord();
+}
+
+function loadWord() {
+  if (hangmanWords.length === 0) return;
+  
+  const currentWord = hangmanWords[currentWordIndex];
+  guessedLetters = new Set();
+  mistakes = 0;
+  gameActive = true;
+
+  // Update clue/hint text
+  const hintTextEl = document.getElementById('gameHintText');
+  if (hintTextEl) hintTextEl.textContent = currentWord.hint;
+
+  // Render Word Placeholders
+  const displayEl = document.getElementById('gameWordDisplay');
+  if (displayEl) {
+    displayEl.innerHTML = '';
+    for (let char of currentWord.word) {
+      const span = document.createElement('span');
+      if (char === ' ') {
+        span.className = 'word-space';
+      } else {
+        span.className = 'word-letter';
+        span.dataset.char = char;
+        span.textContent = '_';
+      }
+      displayEl.appendChild(span);
+    }
+  }
+
+  // Render Keyboard Keys
+  const keyboardEl = document.getElementById('gameKeyboard');
+  if (keyboardEl) {
+    keyboardEl.innerHTML = '';
+    const letters = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+    letters.forEach(char => {
+      const btn = document.createElement('button');
+      btn.className = 'key-btn';
+      btn.textContent = char;
+      btn.dataset.key = char;
+      btn.onclick = () => guessLetter(char);
+      keyboardEl.appendChild(btn);
+    });
+  }
+
+  // Reset Hangman Drawing
+  document.querySelectorAll('.hangman-part').forEach(part => {
+    part.classList.remove('visible');
+  });
+
+  // Reset Risk Gauge
+  updateRiskBar();
+
+  // Hide Overlay
+  const overlayEl = document.getElementById('gameOverlay');
+  if (overlayEl) overlayEl.classList.remove('active');
+}
+
+function guessLetter(letter) {
+  if (!gameActive || guessedLetters.has(letter)) return;
+
+  guessedLetters.add(letter);
+  
+  // Disable button and add styles
+  const btn = document.querySelector(`.key-btn[data-key="${letter}"]`);
+  if (btn) btn.disabled = true;
+
+  const currentWord = hangmanWords[currentWordIndex];
+  
+  if (currentWord.word.includes(letter)) {
+    if (btn) btn.classList.add('key-correct');
+    
+    // Fill in letters
+    let allGuessed = true;
+    document.querySelectorAll('.word-letter').forEach(span => {
+      if (span.dataset.char === letter) {
+        span.textContent = letter;
+        span.classList.add('correct-letter');
+      }
+      if (span.textContent === '_') {
+        allGuessed = false;
+      }
+    });
+
+    if (allGuessed) {
+      handleVictory();
+    }
+  } else {
+    if (btn) btn.classList.add('key-incorrect');
+    
+    mistakes++;
+    
+    // Shake the visual
+    const visual = document.querySelector('.hangman-visual');
+    if (visual) {
+      visual.classList.add('shake-anim');
+      setTimeout(() => visual.classList.remove('shake-anim'), 500);
+    }
+
+    // Show hangman parts
+    if (mistakes <= HANGMAN_PARTS_MAP.length) {
+      const parts = HANGMAN_PARTS_MAP[mistakes - 1];
+      parts.forEach(selector => {
+        const part = document.querySelector(selector);
+        if (part) part.classList.add('visible');
+      });
+    }
+
+    updateRiskBar();
+
+    if (mistakes >= 6) {
+      handleGameOver();
+    }
+  }
+}
+
+function updateRiskBar() {
+  const riskBar = document.getElementById('projectRiskBar');
+  const statusText = document.getElementById('projectStatusText');
+  
+  if (riskBar) {
+    const percent = Math.min((mistakes / 6) * 100, 100);
+    riskBar.style.width = `${percent}%`;
+    
+    // Change bar colors
+    if (mistakes === 0) {
+      riskBar.style.backgroundColor = 'var(--green-400)';
+    } else if (mistakes <= 2) {
+      riskBar.style.backgroundColor = 'var(--yellow-400)';
+    } else if (mistakes <= 4) {
+      riskBar.style.backgroundColor = 'var(--orange-400)';
+    } else {
+      riskBar.style.backgroundColor = '#f43f5e';
+    }
+  }
+
+  if (statusText) {
+    statusText.textContent = RISK_STATUS_TEXTS[mistakes];
+    // Color status text
+    if (mistakes === 0) {
+      statusText.style.color = 'var(--green-400)';
+    } else if (mistakes <= 2) {
+      statusText.style.color = 'var(--yellow-400)';
+    } else if (mistakes <= 4) {
+      statusText.style.color = 'var(--orange-400)';
+    } else {
+      statusText.style.color = '#f43f5e';
+    }
+  }
+}
+
+function handleVictory() {
+  gameActive = false;
+  streak++;
+  const streakEl = document.getElementById('gameStreak');
+  if (streakEl) streakEl.textContent = streak;
+
+  // Setup overlay
+  const icon = document.getElementById('overlayIcon');
+  const title = document.getElementById('overlayTitle');
+  const desc = document.getElementById('overlayDesc');
+  const btn = document.getElementById('overlayBtn');
+  
+  if (icon) icon.textContent = '🏆';
+  if (title) title.textContent = '¡Proyecto Exitoso!';
+  if (desc) desc.innerHTML = `Has mitigado los riesgos y completado la adquisición de:<br><strong class="gradient-text" style="font-size: 1.25rem; background: var(--grad-teal); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">${hangmanWords[currentWordIndex].word}</strong>`;
+  if (btn) btn.textContent = 'Siguiente Palabra';
+  
+  const overlay = document.getElementById('gameOverlay');
+  if (overlay) overlay.classList.add('active');
+}
+
+function handleGameOver() {
+  gameActive = false;
+  streak = 0;
+  const streakEl = document.getElementById('gameStreak');
+  if (streakEl) streakEl.textContent = streak;
+
+  // Reveal correct word in red
+  document.querySelectorAll('.word-letter').forEach(span => {
+    if (span.textContent === '_') {
+      span.textContent = span.dataset.char;
+      span.style.color = '#f43f5e';
+      span.style.borderBottomColor = '#f43f5e';
+    }
+  });
+
+  // Setup overlay
+  const icon = document.getElementById('overlayIcon');
+  const title = document.getElementById('overlayTitle');
+  const desc = document.getElementById('overlayDesc');
+  const btn = document.getElementById('overlayBtn');
+  
+  if (icon) icon.textContent = '💀';
+  if (title) title.textContent = '¡Proyecto Fracasado!';
+  if (desc) desc.innerHTML = `Los riesgos se salieron de control. La palabra era:<br><strong style="font-size: 1.25rem; color: var(--orange-400);">${hangmanWords[currentWordIndex].word}</strong>`;
+  if (btn) btn.textContent = 'Intentar de Nuevo';
+  
+  const overlay = document.getElementById('gameOverlay');
+  if (overlay) overlay.classList.add('active');
+}
+
+function skipWord() {
+  if (!gameActive) return;
+  streak = 0;
+  const streakEl = document.getElementById('gameStreak');
+  if (streakEl) streakEl.textContent = streak;
+  nextWord();
+}
+
+function nextWord() {
+  currentWordIndex++;
+  if (currentWordIndex >= hangmanWords.length) {
+    // Reshuffle and start over
+    hangmanWords = [...HANGMAN_WORDS].sort(() => Math.random() - 0.5);
+    currentWordIndex = 0;
+  }
+  loadWord();
 }
